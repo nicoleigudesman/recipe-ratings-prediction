@@ -6,7 +6,7 @@ Specifically, we investigate whether a recipe’s protein-to-carbohydrate ratio,
 
 Using a large dataset of recipes and user interactions, we combine nutritional information with rating data to explore trends, test hypotheses, and build predictive models for average recipe ratings.
 
-Data
+## **Data**
 
 The analysis uses the Recipes & Ratings dataset, which contains tens of thousands of recipes along with user-submitted ratings and detailed nutritional information.
 
@@ -14,7 +14,7 @@ Each recipe includes: nutritional values (stored as a list), preparation data, a
 
 Individual user ratings were aggregated to compute an average rating per recipe, which serves as the primary outcome variable throughout the analysis.
 
-Data Cleaning and Feature Engineering
+## **Data Cleaning and Feature Engineering**
 
 Several preprocessing steps were applied before analysis:
 
@@ -30,20 +30,20 @@ A new feature, protein-to-carbohydrate ratio, was created to capture nutritional
 
 These steps produced a cleaned dataset suitable for exploratory analysis, hypothesis testing, and modeling.
 
-Exploratory Data Analysis
-Distribution of Average Recipe Ratings
+## **Exploratory Data Analysis**
+**Distribution of Average Recipe Ratings**
 
 The distribution of average recipe ratings is concentrated toward higher values, with many recipes receiving ratings close to the upper end of the scale. This suggests that users tend to rate recipes positively overall, which is important to keep in mind when interpreting later results.
 
 <iframe src="assets/avg_rating_distribution.html" width="800" height="600" frameborder="0" ></iframe>
 
-Protein-to-Carbohydrate Ratio vs Average Rating
+**Protein-to-Carbohydrate Ratio vs Average Rating**
 
 To directly address the research question, we examine the relationship between protein-to-carbohydrate ratio and average recipe rating. This scatter plot shows substantial variability in ratings across the range of ratios, suggesting that while nutritional balance may play a role, it is not the only factor influencing user ratings.
 
 <iframe src="assets/protein_to_carb_vs_rating.html" width="800" height="600" frameborder="0" ></iframe>
 
-Hypothesis Testing
+## **Hypothesis Testing**
 
 To formally assess whether ratings differ between recipes with higher and lower protein-to-carbohydrate ratios, we conducted a permutation test.
 
@@ -53,7 +53,7 @@ Alternative hypothesis: The distributions of average ratings differ between the 
 
 Using the Kolmogorov–Smirnov statistic as the test statistic, the permutation test produced a p-value effectively equal to zero. This provides strong evidence against the null hypothesis, suggesting that rating distributions differ between recipes with higher and lower protein-to-carbohydrate ratios.
 
-Prediction Task
+## **Prediction Task**
 
 In addition to exploratory analysis, we framed a regression problem to predict a recipe’s average rating using nutritional features.
 
@@ -61,7 +61,7 @@ Target variable: Average recipe rating
 
 Evaluation metrics: Mean Squared Error (MSE) and Root Mean Squared Error (RMSE)
 
-Baseline Model
+## **Baseline Model**
 
 As a baseline, we trained a Random Forest regression model using only two numeric features:
 
@@ -77,7 +77,7 @@ RMSE ≈ 0.64
 
 The baseline provides a reference point for evaluating improvements from additional feature engineering.
 
-Final Model
+## **Final Model**
 
 The final model expanded on the baseline by including engineered nutritional features:
 
