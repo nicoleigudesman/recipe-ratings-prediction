@@ -2,13 +2,13 @@
 
 This project explores the relationship between recipe health (measured by protein-to-carb ratio) and average user ratings.  
 
-Specifically, we investigate whether a recipe’s protein-to-carbohydrate ratio, which we use as a simple proxy for “health,” is associated with its average user rating.
+Specifically, I investigate whether a recipe’s protein-to-carbohydrate ratio, which I use as a measure for health, is associated with its average user rating.
 
-Using a large dataset of recipes and user interactions, we combine nutritional information with rating data to explore trends, test hypotheses, and build predictive models for average recipe ratings.
+Using a large dataset of recipes and user interactions, I combine nutritional information with rating data to explore trends, test hypotheses, and build predictive models for average recipe ratings.
 
 ## **Data**
 
-The analysis uses the Recipes & Ratings dataset, which contains tens of thousands of recipes along with user-submitted ratings and detailed nutritional information.
+The analysis uses the Recipes & Ratings dataset, which contains numerous recipes along with user's ratings and detailed nutritional information.
 
 Each recipe includes: nutritional values (stored as a list), preparation data, and multiple user ratings.
 
@@ -16,13 +16,13 @@ Individual user ratings were aggregated to compute an average rating per recipe,
 
 ## **Data Cleaning and Feature Engineering**
 
-Several preprocessing steps were applied before analysis:
+Several preprocessing steps were applied before the analysis:
 
 Ratings of 0 were treated as missing, since they do not represent valid user feedback.
 
 Average recipe ratings were computed by aggregating user ratings for each recipe.
 
-Nutritional information stored as strings was parsed into numeric values.
+Nutritional information stored as strings was made into numeric values.
 
 Protein, carbohydrate, and fat values were extracted.
 
@@ -45,17 +45,17 @@ To directly address the research question, we examine the relationship between p
 
 ## **Hypothesis Testing**
 
-To formally assess whether ratings differ between recipes with higher and lower protein-to-carbohydrate ratios, we conducted a permutation test.
+To accurately assess whether ratings differ between recipes with higher and lower protein-to-carbohydrate ratios, I conducted a permutation test.
 
 Null hypothesis: The distribution of average ratings is the same for high-protein and low-protein recipes.
 
 Alternative hypothesis: The distributions of average ratings differ between the two groups.
 
-Using the Kolmogorov–Smirnov statistic as the test statistic, the permutation test produced a p-value effectively equal to zero. This provides strong evidence against the null hypothesis, suggesting that rating distributions differ between recipes with higher and lower protein-to-carbohydrate ratios.
+Using the Kolmogorov–Smirnov statistic as the test statistic, the permutation test produced a p-value essentially equal to zero. This provides strong evidence against the null hypothesis, suggesting that rating distributions differ between recipes with higher and lower protein-to-carbohydrate ratios.
 
 ## **Prediction Task**
 
-In addition to exploratory analysis, we framed a regression problem to predict a recipe’s average rating using nutritional features.
+In addition to exploratory analysis, I framed a regression problem to predict a recipe’s average rating using nutritional features.
 
 Target variable: Average recipe rating
 
@@ -63,7 +63,7 @@ Evaluation metrics: Mean Squared Error (MSE) and Root Mean Squared Error (RMSE)
 
 ## **Baseline Model**
 
-As a baseline, we trained a Random Forest regression model using only two numeric features: protein content and carbohydrate content.
+As a baseline, I trained a Random Forest regression model using only two numeric features: protein content and carbohydrate content.
 
 This model achieved:
 
@@ -81,12 +81,12 @@ A Random Forest Regressor was trained using a pipeline and hyperparameters were 
 
 ## **Fairness Analysis**
 
-To evaluate model fairness, we compared predictive performance across groups defined by preparation time (short vs long). Model performance was measured using RMSE on the test set for each group.
+To evaluate model fairness, I compared predictive performance across groups defined by preparation time (short vs long). Model performance was measured using RMSE on the test set for each group.
 
-The results showed a small difference in RMSE between the two groups, indicating that the model performs slightly better for one preparation-time group than the other. This suggests that model errors are not perfectly uniform across groups, though the disparity is relatively small.
+The results showed a small difference in RMSE between the two groups, indicating that the model performs slightly better for one preparation-time group than the other. This suggests that model errors are not perfectly uniform across groups.
 
 ## **Conclusion**
 
-This project demonstrates that nutritional composition, particularly protein-to-carbohydrate ratio, is associated with differences in recipe ratings. While nutritional features alone cannot fully explain user preferences, they provide useful insight into rating behavior.
+This project demonstrates that nutritional composition, specifically protein-to-carbohydrate ratio, is associated with differences in recipe ratings. While nutritional features alone cannot fully explain user preferences, they provide useful insight into rating behavior.
 
-The analysis highlights the importance of combining exploratory analysis, hypothesis testing, predictive modeling, and fairness evaluation when studying real-world datasets.
+The analysis highlights the importance of using various tools including exploratory analysis, hypothesis testing, predictive modeling, and fairness evaluation together when studying real-world datasets.
