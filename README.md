@@ -63,11 +63,7 @@ Evaluation metrics: Mean Squared Error (MSE) and Root Mean Squared Error (RMSE)
 
 ## **Baseline Model**
 
-As a baseline, we trained a Random Forest regression model using only two numeric features:
-
-protein content
-
-carbohydrate content
+As a baseline, we trained a Random Forest regression model using only two numeric features: protein content and carbohydrate content.
 
 This model achieved:
 
@@ -79,25 +75,17 @@ The baseline provides a reference point for evaluating improvements from additio
 
 ## **Final Model**
 
-The final model expanded on the baseline by including engineered nutritional features:
-
-protein
-
-carbohydrates
-
-fat
-
-protein-to-carbohydrate ratio
+The final model expanded on the baseline by including engineered nutritional features: protein, carbohydrates, fat, protein-to-carbohydrate ratio.
 
 A Random Forest Regressor was trained using a pipeline and hyperparameters were tuned with cross-validation. The final model achieved a modest improvement over the baseline, indicating that engineered nutritional features provide additional predictive signal, though ratings remain difficult to predict precisely.
 
-Fairness Analysis
+## **Fairness Analysis**
 
 To evaluate model fairness, we compared predictive performance across groups defined by preparation time (short vs long). Model performance was measured using RMSE on the test set for each group.
 
 The results showed a small difference in RMSE between the two groups, indicating that the model performs slightly better for one preparation-time group than the other. This suggests that model errors are not perfectly uniform across groups, though the disparity is relatively small.
 
-Conclusion
+## **Conclusion**
 
 This project demonstrates that nutritional composition, particularly protein-to-carbohydrate ratio, is associated with differences in recipe ratings. While nutritional features alone cannot fully explain user preferences, they provide useful insight into rating behavior.
 
